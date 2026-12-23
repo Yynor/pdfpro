@@ -1,0 +1,3697 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f5fa">
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+<title>PDF Studio — Фото и документы</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root{
+  --bg:#f5f5fa;
+  --white:#ffffff;
+  --text:#191b2e;
+  --muted:#85879b;
+  --line:#e9e9f2;
+  --purple:#7254ef;
+  --purple-dark:#5938df;
+  --purple-light:#f0edff;
+  --green:#179c75;
+  --green-light:#e9faf3;
+  --red:#e65868;
+  --red-light:#fff0f2;
+  --shadow:0 8px 35px rgba(35,30,80,.045);
+  --radius:24px;
+}
+
+*{
+  box-sizing:border-box;
+  -webkit-tap-highlight-color:transparent;
+}
+
+body{
+  margin:0;
+  background:
+    radial-gradient(ellipse at 5% 0%,#ebe6ff 0%,transparent 35%),
+    radial-gradient(ellipse at 100% 20%,#e9f5ff 0%,transparent 30%),
+    var(--bg);
+  font-family:'Manrope',-apple-system,BlinkMacSystemFont,
+              "Segoe UI",Arial,sans-serif;
+  color:var(--text);
+  min-height:100vh;
+  font-size:15px;
+}
+
+button,input,select{
+  font:inherit;
+}
+
+button,select{
+  cursor:pointer;
+}
+
+button{
+  border:none;
+}
+
+button:disabled{
+  cursor:not-allowed;
+  opacity:.45;
+}
+
+button:not(:disabled):active{
+  transform:scale(.96);
+}
+
+button,input,select{
+  outline:none;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible{
+  outline:3px solid #b8aaff;
+  outline-offset:3px;
+}
+
+button{
+  transition:background .2s, transform .2s, box-shadow .2s;
+}
+
+svg{
+  width:21px;
+  height:21px;
+  flex-shrink:0;
+  vertical-align:middle;
+}
+
+[hidden]{
+  display:none!important;
+}
+
+.app{
+  max-width:1060px;
+  margin:auto;
+  padding:28px 24px 45px;
+}
+
+.header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:28px;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.brand-icon{
+  display:grid;
+  place-items:center;
+  width:48px;
+  height:48px;
+  border-radius:16px;
+  background:linear-gradient(145deg,#947aff,#6543ec);
+  color:white;
+  box-shadow:0 7px 18px #7254ef35;
+}
+
+.brand-icon svg{
+  width:28px;
+  height:28px;
+}
+
+.brand-name{
+  font-size:23px;
+  font-weight:800;
+  letter-spacing:-1px;
+}
+
+.brand-name span{
+  color:var(--purple);
+}
+
+.brand-caption{
+  font-size:11px;
+  color:var(--muted);
+  font-weight:600;
+  margin-top:2px;
+}
+
+.secure{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  padding:10px 14px;
+  background:#ffffffa8;
+  border:1px solid #fff;
+  color:var(--green);
+  font-size:12px;
+  font-weight:700;
+  border-radius:50px;
+}
+
+.secure svg{
+  width:17px;
+  height:17px;
+}
+
+.hero{
+  position:relative;
+  overflow:hidden;
+  border-radius:30px;
+  padding:38px 36px;
+  color:white;
+  background:
+    radial-gradient(circle at 88% 0%,#b9a1ff55,transparent 40%),
+    linear-gradient(120deg,#6241e6,#8367f3 65%,#947af9);
+  box-shadow:0 16px 35px #704bec24;
+  margin-bottom:22px;
+}
+
+.hero:before{
+  content:"";
+  position:absolute;
+  width:400px;
+  height:400px;
+  border:1px solid #ffffff19;
+  border-radius:50%;
+  right:-50px;
+  top:-95px;
+  box-shadow:
+    0 0 0 35px #ffffff08,
+    0 0 0 70px #ffffff08,
+    0 0 0 105px #ffffff08;
+}
+
+.hero-content{
+  position:relative;
+  z-index:2;
+  max-width:65%;
+}
+
+.hero-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:7px 12px;
+  border-radius:50px;
+  background:#ffffff20;
+  border:1px solid #ffffff25;
+  font-size:11px;
+  font-weight:700;
+  margin-bottom:15px;
+}
+
+.hero-badge svg{
+  width:15px;
+  height:15px;
+}
+
+.hero h1{
+  font-size:clamp(29px,4.4vw,45px);
+  font-weight:800;
+  letter-spacing:-1.7px;
+  line-height:1.15;
+  margin:0 0 12px;
+}
+
+.hero p{
+  font-size:14px;
+  color:#f0eaff;
+  max-width:430px;
+  margin:0;
+  line-height:1.7;
+}
+
+.hero-art{
+  position:absolute;
+  width:205px;
+  height:200px;
+  right:8%;
+  top:50%;
+  transform:translateY(-50%);
+  pointer-events:none;
+}
+
+.paper{
+  position:absolute;
+  width:125px;
+  height:160px;
+  border-radius:16px;
+  box-shadow:0 12px 20px #35217925;
+}
+
+.paper-back{
+  background:#baaaff;
+  transform:rotate(-19deg);
+  left:14px;
+  top:22px;
+}
+
+.paper-middle{
+  background:#e2daff;
+  transform:rotate(15deg);
+  left:64px;
+  top:19px;
+}
+
+.paper-front{
+  background:white;
+  transform:rotate(-6deg);
+  top:15px;
+  left:41px;
+  padding:21px 17px;
+}
+
+.paper-image{
+  width:100%;
+  height:62px;
+  border-radius:9px;
+  background:linear-gradient(140deg,#e4dcff,#b6a3fa);
+  display:grid;
+  place-items:center;
+  color:white;
+}
+
+.paper-image svg{
+  width:35px;
+  height:35px;
+}
+
+.paper-line{
+  height:6px;
+  background:#e9e6f7;
+  border-radius:5px;
+  margin-top:11px;
+}
+
+.paper-line.short{
+  width:65%;
+}
+
+.pdf-badge{
+  position:absolute;
+  left:123px;
+  top:113px;
+  padding:10px 16px;
+  font-weight:800;
+  font-size:19px;
+  border-radius:12px;
+  background:linear-gradient(135deg,#ff828d,#ee4a68);
+  color:white;
+  box-shadow:0 8px 20px #d33c6240;
+  transform:rotate(8deg);
+}
+
+.panel{
+  background:var(--white);
+  border:1px solid #eeeef6;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  margin-bottom:20px;
+  padding:24px;
+}
+
+.section-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:20px;
+}
+
+.section-title{
+  display:flex;
+  align-items:center;
+  gap:11px;
+}
+
+.step{
+  width:31px;
+  height:31px;
+  display:grid;
+  place-items:center;
+  border-radius:11px;
+  font-size:14px;
+  font-weight:800;
+  color:var(--purple);
+  background:var(--purple-light);
+  flex-shrink:0;
+}
+
+h2{
+  font-size:18px;
+  font-weight:800;
+  margin:0;
+  letter-spacing:-.45px;
+}
+
+.small{
+  color:var(--muted);
+  font-size:12px;
+}
+
+.drop{
+  position:relative;
+  text-align:center;
+  padding:30px 15px;
+  border-radius:20px;
+  border:1.8px dashed #c9bcff;
+  background:
+    radial-gradient(circle at 50% 0%,#f2efff,transparent 65%),
+    #faf9ff;
+  transition:.25s;
+}
+
+.drop.drag{
+  background:#eee9ff;
+  border-color:var(--purple);
+  transform:scale(.993);
+}
+
+.upload-icon{
+  width:65px;
+  height:65px;
+  border-radius:22px;
+  display:grid;
+  place-items:center;
+  margin:0 auto 15px;
+  background:white;
+  color:var(--purple);
+  border:1px solid #ede8ff;
+  box-shadow:0 7px 20px #7254ef12;
+}
+
+.upload-icon svg{
+  width:32px;
+  height:32px;
+}
+
+.drop h3{
+  font-size:19px;
+  font-weight:800;
+  margin:0 0 7px;
+  letter-spacing:-.4px;
+}
+
+.drop p{
+  margin:0 0 20px;
+  font-size:13px;
+  color:var(--muted);
+}
+
+.upload-buttons{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
+}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  border-radius:14px;
+  padding:14px 20px;
+  font-size:14px;
+  font-weight:700;
+  text-decoration:none;
+  transition:.2s;
+  cursor:pointer;
+}
+
+.btn svg{
+  width:19px;
+  height:19px;
+}
+
+.btn-primary{
+  color:white;
+  background:linear-gradient(120deg,#8166f4,#6947eb);
+  box-shadow:0 5px 13px #7254ef28;
+}
+
+.btn-primary:not(:disabled):hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 18px #7254ef3d;
+}
+
+.btn-white{
+  background:white;
+  color:var(--text);
+  border:1px solid #e4e1ef;
+}
+
+.btn-white:hover{
+  background:#f2efff;
+  color:var(--purple);
+}
+
+.btn-light{
+  background:var(--purple-light);
+  color:var(--purple);
+}
+
+.btn-light:hover{
+  background:#e6dfff;
+}
+
+.btn-danger{
+  background:var(--red-light);
+  color:var(--red);
+}
+
+.btn-danger:hover{
+  background:#ffe0e5;
+}
+
+.formats{
+  display:flex;
+  justify-content:center;
+  gap:7px;
+  flex-wrap:wrap;
+  margin-top:20px;
+}
+
+.formats span{
+  background:white;
+  padding:5px 9px;
+  border-radius:7px;
+  border:1px solid #eeebf9;
+  color:#9490a7;
+  font-size:10px;
+  font-weight:800;
+}
+
+.order-note{
+  display:flex;
+  gap:9px;
+  align-items:flex-start;
+  margin-top:16px;
+  font-size:12px;
+  color:#77728e;
+  line-height:1.6;
+}
+
+.order-note svg{
+  width:18px;
+  height:18px;
+  color:var(--green);
+  margin-top:1px;
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin-bottom:20px;
+}
+
+.stat{
+  background:#f8f8fc;
+  border:1px solid #f0f0f6;
+  padding:15px 17px;
+  border-radius:17px;
+  display:flex;
+  gap:11px;
+  align-items:center;
+  min-width:0;
+}
+
+.stat-icon{
+  width:40px;
+  height:40px;
+  border-radius:13px;
+  background:#ebe6ff;
+  color:var(--purple);
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+}
+
+.stat:nth-child(2) .stat-icon{
+  color:#4588d9;
+  background:#e4f1ff;
+}
+
+.stat:nth-child(3) .stat-icon{
+  color:var(--green);
+  background:#dff8ed;
+}
+
+.stat-value{
+  font-size:19px;
+  font-weight:800;
+  letter-spacing:-.5px;
+  overflow-wrap:anywhere;
+}
+
+.stat-label{
+  font-size:11px;
+  font-weight:600;
+  color:var(--muted);
+}
+
+.empty{
+  padding:40px 20px;
+  background:#fbfbfd;
+  border-radius:18px;
+  border:1px dashed #e4e4ef;
+  text-align:center;
+  color:var(--muted);
+}
+
+.empty svg{
+  width:43px;
+  height:43px;
+  color:#c4bee0;
+}
+
+.empty h3{
+  font-size:15px;
+  color:#78778c;
+  margin:12px 0 5px;
+}
+
+.empty p{
+  font-size:12px;
+  margin:0;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(176px,1fr));
+  gap:14px;
+}
+
+.card{
+  border:1px solid var(--line);
+  background:white;
+  border-radius:18px;
+  overflow:hidden;
+  min-width:0;
+  transition:border-color .2s,box-shadow .2s;
+  animation:appear .25s ease;
+}
+
+.card:hover{
+  border-color:#cfc3ff;
+  box-shadow:0 8px 20px #7254ef10;
+}
+
+.card.dragging{
+  opacity:.4;
+}
+
+.card.drag-target{
+  outline:2px solid var(--purple);
+  outline-offset:3px;
+}
+
+.preview{
+  position:relative;
+  background:#f1f1f6;
+  height:190px;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  cursor:grab;
+  padding:13px;
+}
+
+.preview img{
+  display:block;
+  width:100%;
+  height:100%;
+  min-height:0;
+  object-fit:contain;
+  transition:transform .25s;
+  pointer-events:none;
+}
+
+.preview img.sideways{
+  transform:rotate(var(--rotation)) scale(.78);
+}
+
+.preview .pdf-cover{
+  filter:drop-shadow(0 4px 7px #1a164018);
+}
+
+.page-index{
+  position:absolute;
+  top:9px;
+  left:9px;
+  background:#25223bc9;
+  color:white;
+  border-radius:9px;
+  padding:6px 10px;
+  font-size:11px;
+  font-weight:800;
+  backdrop-filter:blur(10px);
+}
+
+.file-type{
+  position:absolute;
+  right:9px;
+  top:9px;
+  padding:5px 8px;
+  background:#ffffffec;
+  color:#765ae6;
+  border-radius:8px;
+  font-size:10px;
+  font-weight:800;
+}
+
+.file-type.pdf{
+  color:#e54c63;
+  background:#fff0f2;
+}
+
+.pdf-pages{
+  position:absolute;
+  bottom:10px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#ffffffed;
+  border:1px solid #eeebf6;
+  color:#4d4966;
+  border-radius:25px;
+  padding:6px 11px;
+  font-size:11px;
+  white-space:nowrap;
+  font-weight:700;
+}
+
+.card-info{
+  padding:12px;
+}
+
+.file-name{
+  font-size:12px;
+  font-weight:700;
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+}
+
+.file-size{
+  color:var(--muted);
+  font-size:11px;
+  margin-top:5px;
+}
+
+.card-buttons{
+  display:flex;
+  gap:5px;
+  padding:0 10px 11px;
+}
+
+.icon-button{
+  flex:1;
+  display:grid;
+  place-items:center;
+  min-height:35px;
+  min-width:0;
+  padding:7px 4px;
+  background:#f6f6fa;
+  color:#77778e;
+  border-radius:10px;
+}
+
+.icon-button svg{
+  width:17px;
+  height:17px;
+}
+
+.icon-button:not(:disabled):hover{
+  color:var(--purple);
+  background:var(--purple-light);
+}
+
+.icon-button.delete{
+  color:#e75c70;
+  background:#fff2f4;
+}
+
+.icon-button.delete:hover{
+  background:#ffdde4;
+  color:#e43d57;
+}
+
+.toolbar{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  margin-top:17px;
+}
+
+.toolbar .btn{
+  padding:11px 15px;
+  font-size:13px;
+}
+
+.settings{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
+}
+
+.field{
+  min-width:0;
+}
+
+.field label{
+  display:block;
+  font-size:12px;
+  color:#716e86;
+  font-weight:700;
+  margin-bottom:8px;
+}
+
+.field select,.field input{
+  background:#f8f8fc;
+  border:1px solid #e9e9f2;
+  padding:14px 13px;
+  width:100%;
+  border-radius:13px;
+  min-height:49px;
+  font-size:14px;
+  color:var(--text);
+  transition:.2s;
+}
+
+.field select:focus,.field input:focus{
+  border-color:var(--purple);
+  background:white;
+}
+
+.field.full{
+  grid-column:1/-1;
+}
+
+.name-input{
+  position:relative;
+}
+
+.name-input input{
+  padding-right:65px;
+}
+
+.extension{
+  position:absolute;
+  right:16px;
+  top:50%;
+  transform:translateY(-50%);
+  font-weight:700;
+  color:var(--purple);
+  font-size:14px;
+}
+
+.divider{
+  border:0;
+  border-top:1px solid #efeff5;
+  margin:24px 0;
+}
+
+.compression-heading{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:15px;
+  font-weight:800;
+  margin-bottom:6px;
+}
+
+.compression-heading svg{
+  color:var(--purple);
+}
+
+.compression-description{
+  margin:0 0 17px;
+  font-size:12px;
+  line-height:1.6;
+  color:var(--muted);
+}
+
+.compression-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:11px;
+}
+
+.compression-card{
+  position:relative;
+  cursor:pointer;
+  border:1.5px solid var(--line);
+  background:#fff;
+  border-radius:17px;
+  padding:16px 13px;
+  transition:.2s;
+  min-width:0;
+}
+
+.compression-card:hover{
+  background:#faf9ff;
+  border-color:#d2c6ff;
+}
+
+.compression-card.selected{
+  border-color:var(--purple);
+  background:#f7f5ff;
+  box-shadow:0 0 0 2px #7254ef0b;
+}
+
+.compression-card input{
+  position:absolute;
+  opacity:0;
+  width:1px;
+  height:1px;
+}
+
+.compression-card:focus-within{
+  outline:2px solid #a28dfc;
+  outline-offset:3px;
+}
+
+.radio{
+  position:absolute;
+  right:12px;
+  top:12px;
+  width:17px;
+  height:17px;
+  border-radius:50%;
+  border:1.5px solid #deddec;
+  background:white;
+  display:grid;
+  place-items:center;
+}
+
+.selected .radio{
+  border-color:var(--purple);
+  background:var(--purple);
+}
+
+.selected .radio:after{
+  content:"";
+  width:7px;
+  height:7px;
+  background:white;
+  border-radius:50%;
+}
+
+.quality-icon{
+  display:grid;
+  place-items:center;
+  width:38px;
+  height:38px;
+  background:#f3f2fa;
+  color:#88849f;
+  border-radius:12px;
+  margin-bottom:12px;
+}
+
+.selected .quality-icon{
+  background:#e7e0ff;
+  color:var(--purple);
+}
+
+.compression-card strong{
+  display:block;
+  font-size:13px;
+  margin-bottom:5px;
+}
+
+.compression-card p{
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.5;
+  margin:0;
+}
+
+.recommended{
+  display:inline-block;
+  margin-top:9px;
+  font-size:9px;
+  background:#e8e1ff;
+  color:var(--purple-dark);
+  border-radius:6px;
+  padding:4px 7px;
+  font-weight:800;
+}
+
+.compression-info{
+  margin-top:15px;
+  background:#f7f6fc;
+  padding:13px 15px;
+  border-radius:13px;
+  color:#77718f;
+  font-size:12px;
+  line-height:1.6;
+  display:flex;
+  align-items:flex-start;
+  gap:9px;
+}
+
+.compression-info svg{
+  color:var(--purple);
+  width:18px;
+  height:18px;
+  margin-top:1px;
+}
+
+.compression-info.warning{
+  color:#95652c;
+  background:#fff7e7;
+}
+
+.compression-info.warning svg{
+  color:#c78b3f;
+}
+
+.create-panel{
+  padding:23px;
+}
+
+.create-button{
+  width:100%;
+  background:linear-gradient(115deg,#8165f7,#6442e6);
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  padding:20px;
+  border-radius:17px;
+  font-size:17px;
+  font-weight:800;
+  box-shadow:0 9px 22px #7254ef30;
+}
+
+.create-button:not(:disabled):hover{
+  box-shadow:0 12px 26px #7254ef40;
+  transform:translateY(-2px);
+}
+
+.create-button:disabled{
+  box-shadow:none;
+}
+
+.create-button svg{
+  width:23px;
+  height:23px;
+}
+
+.progress-wrap{
+  margin-top:18px;
+}
+
+.progress-text{
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  font-weight:700;
+  font-size:12px;
+  color:var(--purple);
+  margin-bottom:10px;
+}
+
+.progress{
+  height:9px;
+  background:#eeebfa;
+  border-radius:20px;
+  overflow:hidden;
+}
+
+.progress-bar{
+  height:100%;
+  width:0;
+  border-radius:20px;
+  background:linear-gradient(90deg,#7753f1,#a28af8);
+  transition:width .25s;
+}
+
+.status{
+  color:var(--muted);
+  text-align:center;
+  margin-top:13px;
+  font-size:12px;
+  line-height:1.6;
+}
+
+.status.error{
+  color:var(--red);
+}
+
+.status.success{
+  color:var(--green);
+}
+
+.result{
+  background:
+    radial-gradient(circle at 100% 0%,#d9f8ea,transparent 45%),
+    #f1fcf7;
+  border:1px solid #c6efde;
+  margin-top:20px;
+  border-radius:20px;
+  padding:23px;
+  animation:appear .35s ease;
+}
+
+.result-heading{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.success-icon{
+  flex-shrink:0;
+  height:46px;
+  width:46px;
+  border-radius:15px;
+  background:#d5f6e6;
+  display:grid;
+  place-items:center;
+  color:var(--green);
+}
+
+.success-icon svg{
+  width:26px;
+  height:26px;
+}
+
+.result-heading h3{
+  font-size:18px;
+  margin:0;
+  color:#17694e;
+  font-weight:800;
+}
+
+.result-heading p{
+  margin:4px 0 0;
+  font-size:12px;
+  color:#579480;
+  overflow-wrap:anywhere;
+}
+
+.result-stats{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  margin:19px 0;
+  gap:10px;
+}
+
+.result-stat{
+  background:#ffffffab;
+  padding:13px;
+  border-radius:13px;
+  min-width:0;
+}
+
+.result-stat span{
+  display:block;
+  font-size:11px;
+  color:#78a292;
+}
+
+.result-stat strong{
+  display:block;
+  font-size:17px;
+  color:#235f4d;
+  margin-top:4px;
+  overflow-wrap:anywhere;
+}
+
+.result-actions{
+  display:flex;
+  gap:10px;
+}
+
+.result-actions a{
+  flex:1;
+}
+
+.download-button{
+  color:white;
+  background:linear-gradient(120deg,#20b383,#13996e);
+  box-shadow:0 5px 15px #13996e20;
+}
+
+.footer{
+  text-align:center;
+  font-size:11px;
+  color:#9999ac;
+  line-height:1.8;
+  padding:5px 10px;
+}
+
+.footer svg{
+  width:15px;
+  height:15px;
+}
+
+.toast{
+  position:fixed;
+  bottom:24px;
+  left:50%;
+  transform:translate(-50%,20px);
+  background:#28243d;
+  color:white;
+  padding:15px 21px;
+  border-radius:15px;
+  font-size:13px;
+  max-width:90%;
+  width:max-content;
+  z-index:100;
+  opacity:0;
+  pointer-events:none;
+  transition:.3s;
+  box-shadow:0 10px 35px #1b153b26;
+}
+
+.toast.show{
+  transform:translate(-50%,0);
+  opacity:1;
+}
+
+@keyframes appear{
+  from{
+    opacity:0;
+    transform:translateY(7px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+@media(max-width:760px){
+
+  .app{
+    padding:20px 16px 35px;
+  }
+
+  .hero{
+    padding:28px 24px;
+  }
+
+  .hero-content{
+    max-width:75%;
+  }
+
+  .hero-art{
+    right:-15px;
+    transform:translateY(-50%) scale(.7);
+  }
+
+  .hero p{
+    font-size:13px;
+  }
+
+  .panel{
+    padding:19px;
+  }
+
+  .compression-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .settings{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+  .stat{
+    padding:13px;
+  }
+
+  .stat-icon{
+    display:none;
+  }
+
+  .stat-value{
+    font-size:17px;
+  }
+
+  .grid{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:11px;
+  }
+}
+
+@media(max-width:520px){
+
+  .app{
+    padding:18px 12px 30px;
+  }
+
+  .header{
+    margin-bottom:20px;
+  }
+
+  .brand-icon{
+    width:43px;
+    height:43px;
+    border-radius:14px;
+  }
+
+  .brand-name{
+    font-size:21px;
+  }
+
+  .brand-caption{
+    font-size:10px;
+  }
+
+  .secure{
+    font-size:10px;
+    padding:9px 10px;
+  }
+
+  .secure svg{
+    width:15px;
+    height:15px;
+  }
+
+  .hero{
+    padding:24px 20px;
+    border-radius:24px;
+    margin-bottom:16px;
+  }
+
+  .hero-content{
+    max-width:78%;
+  }
+
+  .hero h1{
+    font-size:28px;
+    letter-spacing:-1px;
+  }
+
+  .hero p{
+    font-size:12px;
+    line-height:1.6;
+    max-width:95%;
+  }
+
+  .hero-art{
+    right:-53px;
+    transform:translateY(-50%) scale(.48);
+  }
+
+  .hero-badge{
+    font-size:10px;
+    margin-bottom:12px;
+  }
+
+  .panel{
+    padding:15px;
+    border-radius:21px;
+    margin-bottom:15px;
+  }
+
+  .section-header{
+    margin-bottom:16px;
+  }
+
+  h2{
+    font-size:16px;
+  }
+
+  .step{
+    width:28px;
+    height:28px;
+  }
+
+  .drop{
+    padding:23px 12px;
+    border-radius:16px;
+  }
+
+  .drop h3{
+    font-size:17px;
+  }
+
+  .drop p{
+    font-size:12px;
+  }
+
+  .upload-buttons{
+    gap:8px;
+  }
+
+  .upload-buttons .btn{
+    flex:1;
+    padding:13px 10px;
+    font-size:13px;
+  }
+
+  .formats{
+    gap:5px;
+    margin-top:16px;
+  }
+
+  .formats span{
+    font-size:9px;
+    padding:5px 7px;
+  }
+
+  .stats{
+    gap:7px;
+    margin-bottom:15px;
+  }
+
+  .stat{
+    padding:12px 8px;
+    text-align:center;
+    justify-content:center;
+    border-radius:13px;
+  }
+
+  .stat-value{
+    font-size:16px;
+  }
+
+  .stat-label{
+    font-size:10px;
+  }
+
+  .grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+  }
+
+  .preview{
+    height:163px;
+    padding:10px;
+  }
+
+  .card{
+    border-radius:15px;
+  }
+
+  .toolbar .btn{
+    font-size:12px;
+    padding:11px;
+  }
+
+  .settings{
+    gap:11px;
+  }
+
+  .field select,.field input{
+    font-size:16px;
+    padding:12px 10px;
+    min-height:46px;
+  }
+
+  .field label{
+    font-size:11px;
+  }
+
+  .compression-grid{
+    gap:9px;
+  }
+
+  .compression-card{
+    padding:13px;
+  }
+
+  .compression-card strong{
+    font-size:13px;
+  }
+
+  .create-button{
+    padding:18px 12px;
+    font-size:16px;
+  }
+
+  .result{
+    padding:15px;
+  }
+
+  .result-stat{
+    padding:10px 7px;
+  }
+
+  .result-stat strong{
+    font-size:14px;
+  }
+
+  .result-stat span{
+    font-size:10px;
+  }
+
+  .result-actions .btn{
+    padding:13px 9px;
+    font-size:13px;
+  }
+
+  .small{
+    font-size:10px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+  *{
+    animation:none!important;
+    transition:none!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+  <header class="header">
+
+    <div class="brand">
+      <div class="brand-icon">
+        <i data-lucide="files"></i>
+      </div>
+
+      <div>
+        <div class="brand-name">PDF <span>Studio</span></div>
+        <div class="brand-caption">Твои документы. Просто.</div>
+      </div>
+    </div>
+
+    <div class="secure">
+      <i data-lucide="shield-check"></i>
+      Локально
+    </div>
+
+  </header>
+
+  <section class="hero">
+
+    <div class="hero-content">
+
+      <div class="hero-badge">
+        <i data-lucide="sparkles"></i>
+        Всё для работы с PDF
+      </div>
+
+      <h1>Собери свой<br>идеальный PDF.</h1>
+
+      <p>
+        Превращай фотографии в документы,
+        объединяй PDF и уменьшай размер файлов
+        в несколько нажатий.
+      </p>
+
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+
+      <div class="paper paper-back"></div>
+      <div class="paper paper-middle"></div>
+
+      <div class="paper paper-front">
+        <div class="paper-image">
+          <i data-lucide="image"></i>
+        </div>
+
+        <div class="paper-line"></div>
+        <div class="paper-line"></div>
+        <div class="paper-line short"></div>
+      </div>
+
+      <div class="pdf-badge">PDF</div>
+
+    </div>
+
+  </section>
+
+  <main id="workspace">
+
+    <section class="panel">
+
+      <div class="section-header">
+
+        <div class="section-title">
+          <div class="step">1</div>
+          <h2>Добавить файлы</h2>
+        </div>
+
+        <span class="small">Фото и PDF</span>
+
+      </div>
+
+      <div class="drop" id="drop">
+
+        <div class="upload-icon">
+          <i data-lucide="cloud-upload"></i>
+        </div>
+
+        <h3>Выбери фотографии или PDF</h3>
+
+        <p>Или перетащи файлы прямо сюда</p>
+
+        <div class="upload-buttons">
+
+          <button class="btn btn-primary" id="choosePhoto">
+            <i data-lucide="images"></i>
+            Фотографии
+          </button>
+
+          <button class="btn btn-white" id="choosePdf">
+            <i data-lucide="file-text"></i>
+            PDF-файлы
+          </button>
+
+        </div>
+
+        <div class="formats">
+          <span>JPG</span>
+          <span>PNG</span>
+          <span>WEBP</span>
+          <span>PDF</span>
+          <span>HEIC*</span>
+        </div>
+
+        <input
+          type="file"
+          id="photoInput"
+          accept="image/*"
+          multiple
+          hidden>
+
+        <input
+          type="file"
+          id="pdfInput"
+          accept="application/pdf,.pdf"
+          multiple
+          hidden>
+
+        <input
+          type="file"
+          id="mixedInput"
+          accept="image/*,application/pdf,.pdf"
+          multiple
+          hidden>
+
+      </div>
+
+      <div class="order-note">
+        <i data-lucide="circle-check"></i>
+        <span>
+          Порядок, переданный медиатекой, сохраняется.
+          Новые файлы добавляются в конец списка.
+        </span>
+      </div>
+
+    </section>
+
+    <section class="panel">
+
+      <div class="section-header">
+
+        <div class="section-title">
+          <div class="step">2</div>
+          <h2>Порядок файлов</h2>
+        </div>
+
+        <span class="small" id="fileCount">0 файлов</span>
+
+      </div>
+
+      <div class="stats">
+
+        <div class="stat">
+          <div class="stat-icon">
+            <i data-lucide="image"></i>
+          </div>
+          <div>
+            <div class="stat-value" id="photoCount">0</div>
+            <div class="stat-label">Фотографий</div>
+          </div>
+        </div>
+
+        <div class="stat">
+          <div class="stat-icon">
+            <i data-lucide="layers"></i>
+          </div>
+          <div>
+            <div class="stat-value" id="pageCount">0</div>
+            <div class="stat-label">Страниц PDF</div>
+          </div>
+        </div>
+
+        <div class="stat">
+          <div class="stat-icon">
+            <i data-lucide="hard-drive"></i>
+          </div>
+          <div>
+            <div class="stat-value" id="totalSize">0 КБ</div>
+            <div class="stat-label">Общий размер</div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="empty" id="empty">
+        <i data-lucide="folder-open"></i>
+        <h3>Здесь появятся твои файлы</h3>
+        <p>Добавь фотографии или PDF-документы</p>
+      </div>
+
+      <div class="grid" id="grid"></div>
+
+      <div class="toolbar">
+
+        <button class="btn btn-light" id="addMore">
+          <i data-lucide="plus"></i>
+          Добавить ещё
+        </button>
+
+        <button class="btn btn-danger" id="clear">
+          <i data-lucide="trash-2"></i>
+          Очистить
+        </button>
+
+      </div>
+
+      <div class="order-note">
+        <i data-lucide="move-horizontal"></i>
+        <span>
+          Используй стрелки для изменения порядка.
+          На компьютере можно перетаскивать карточки.
+          Страницы внутри PDF сохраняют исходную последовательность.
+        </span>
+      </div>
+
+    </section>
+
+    <section class="panel">
+
+      <div class="section-header">
+        <div class="section-title">
+          <div class="step">3</div>
+          <h2>Настройки документа</h2>
+        </div>
+      </div>
+
+      <div class="settings">
+
+        <div class="field full">
+
+          <label for="filename">Название документа</label>
+
+          <div class="name-input">
+            <input
+              id="filename"
+              type="text"
+              value="Мой документ"
+              maxlength="120"
+              placeholder="Название файла">
+            <span class="extension">.pdf</span>
+          </div>
+
+        </div>
+
+        <div class="field">
+
+          <label for="paper">Размер страницы</label>
+
+          <select id="paper">
+            <option value="a4">A4</option>
+            <option value="a5">A5</option>
+            <option value="letter">Letter</option>
+            <option value="image">По фото</option>
+          </select>
+
+        </div>
+
+        <div class="field">
+
+          <label for="orientation">Ориентация</label>
+
+          <select id="orientation">
+            <option value="auto">Авто</option>
+            <option value="portrait">Книжная</option>
+            <option value="landscape">Альбомная</option>
+          </select>
+
+        </div>
+
+        <div class="field">
+
+          <label for="margin">Поля</label>
+
+          <select id="margin">
+            <option value="0">Без полей</option>
+            <option value="3">3 мм</option>
+            <option value="5" selected>5 мм</option>
+            <option value="10">10 мм</option>
+            <option value="15">15 мм</option>
+            <option value="20">20 мм</option>
+          </select>
+
+        </div>
+
+      </div>
+
+      <div class="order-note">
+        <i data-lucide="info"></i>
+        <span>
+          Размер страницы, ориентация и поля применяются
+          к фотографиям. Исходные PDF сохраняют размеры страниц.
+        </span>
+      </div>
+
+      <hr class="divider">
+
+      <div class="compression-heading">
+        <i data-lucide="minimize-2"></i>
+        Сжатие документа
+      </div>
+
+      <p class="compression-description">
+        Выбери подходящий баланс между качеством
+        изображения и размером файла.
+      </p>
+
+      <div class="compression-grid">
+
+        <label class="compression-card">
+
+          <input type="radio" name="quality" value="original">
+
+          <div class="radio"></div>
+
+          <div class="quality-icon">
+            <i data-lucide="gem"></i>
+          </div>
+
+          <strong>Оригинал</strong>
+
+          <p>Копирование PDF без повторного сжатия</p>
+
+        </label>
+
+        <label class="compression-card selected">
+
+          <input type="radio" name="quality"
+                 value="high" checked>
+
+          <div class="radio"></div>
+
+          <div class="quality-icon">
+            <i data-lucide="sparkles"></i>
+          </div>
+
+          <strong>Высокое</strong>
+
+          <p>Чёткие фото и экономия места</p>
+
+          <span class="recommended">РЕКОМЕНДУЕМ</span>
+
+        </label>
+
+        <label class="compression-card">
+
+          <input type="radio" name="quality" value="medium">
+
+          <div class="radio"></div>
+
+          <div class="quality-icon">
+            <i data-lucide="minimize"></i>
+          </div>
+
+          <strong>Баланс</strong>
+
+          <p>Для отправки документов и сканов</p>
+
+        </label>
+
+        <label class="compression-card">
+
+          <input type="radio" name="quality" value="strong">
+
+          <div class="radio"></div>
+
+          <div class="quality-icon">
+            <i data-lucide="zap"></i>
+          </div>
+
+          <strong>Сильное</strong>
+
+          <p>Минимальный размер, ниже детализация</p>
+
+        </label>
+
+      </div>
+
+      <div class="compression-info" id="compressionInfo">
+        <i data-lucide="info"></i>
+        <span id="compressionText"></span>
+      </div>
+
+    </section>
+
+  </main>
+
+  <section class="panel create-panel">
+
+    <button class="create-button" id="create" disabled>
+      <i data-lucide="file-plus-2"></i>
+      <span id="createLabel">Создать PDF</span>
+    </button>
+
+    <div class="progress-wrap" id="progressWrap" hidden>
+
+      <div class="progress-text">
+        <span id="progressText">Подготовка…</span>
+        <span id="progressPercent">0%</span>
+      </div>
+
+      <div class="progress"
+           role="progressbar"
+           id="progressTrack"
+           aria-valuemin="0"
+           aria-valuemax="100"
+           aria-valuenow="0">
+
+        <div class="progress-bar" id="progressBar"></div>
+
+      </div>
+
+    </div>
+
+    <div class="status" id="status" role="status">
+      Добавь файлы, чтобы начать
+    </div>
+
+    <div class="result" id="result" hidden>
+
+      <div class="result-heading">
+
+        <div class="success-icon">
+          <i data-lucide="check-check"></i>
+        </div>
+
+        <div>
+          <h3>Документ готов!</h3>
+          <p id="resultName"></p>
+        </div>
+
+      </div>
+
+      <div class="result-stats">
+
+        <div class="result-stat">
+          <span>Было</span>
+          <strong id="beforeSize">—</strong>
+        </div>
+
+        <div class="result-stat">
+          <span>Стало</span>
+          <strong id="afterSize">—</strong>
+        </div>
+
+        <div class="result-stat">
+          <span id="savingLabel">Экономия</span>
+          <strong id="savedSize">—</strong>
+        </div>
+
+      </div>
+
+      <div class="result-actions">
+
+        <a class="btn download-button" id="download">
+          <i data-lucide="download"></i>
+          Скачать PDF
+        </a>
+
+        <a class="btn btn-white"
+           id="openPdf"
+           target="_blank"
+           rel="noopener">
+
+          <i data-lucide="eye"></i>
+          Открыть
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <footer class="footer">
+
+    <i data-lucide="shield-check"></i>
+    Фотографии и документы обрабатываются на устройстве.
+    <br>
+    Для загрузки библиотек необходим интернет.
+    <br>
+    * Поддержка HEIC зависит от браузера.
+    <br><br>
+    PDF Studio · Создавай документы с удовольствием
+
+  </footer>
+
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+<script>
+"use strict";
+
+const $ = selector => document.querySelector(selector);
+
+const $$ = selector => [...document.querySelectorAll(selector)];
+
+const items = [];
+
+let nextId = 1;
+let busy = false;
+let resultUrl = null;
+let draggedId = null;
+let toastTimer = null;
+
+const qualityProfiles = {
+
+  original:{
+    jpeg:0.98,
+    maxSide:Infinity,
+    dpi:null,
+    rasterPdf:false
+  },
+
+  high:{
+    jpeg:0.88,
+    maxSide:2800,
+    dpi:null,
+    rasterPdf:false
+  },
+
+  medium:{
+    jpeg:0.78,
+    maxSide:1900,
+    dpi:150,
+    rasterPdf:true
+  },
+
+  strong:{
+    jpeg:0.60,
+    maxSide:1350,
+    dpi:100,
+    rasterPdf:true
+  }
+};
+
+if(window.pdfjsLib){
+  pdfjsLib.GlobalWorkerOptions.workerSrc =
+    "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+}
+
+function icons(){
+  if(window.lucide){
+    lucide.createIcons();
+  }
+}
+
+icons();
+
+function formatSize(bytes){
+
+  if(!bytes) return "0 КБ";
+
+  if(bytes < 1024){
+    return bytes + " Б";
+  }
+
+  if(bytes < 1024 * 1024){
+    return (bytes / 1024).toFixed(1) + " КБ";
+  }
+
+  if(bytes < 1024 * 1024 * 1024){
+    return (bytes / 1024 / 1024).toFixed(2) + " МБ";
+  }
+
+  return (bytes / 1024 / 1024 / 1024).toFixed(2) + " ГБ";
+}
+
+function plural(n, one, few, many){
+
+  const a = Math.abs(n) % 100;
+  const b = a % 10;
+
+  if(a >= 11 && a <= 14) return many;
+
+  if(b === 1) return one;
+
+  if(b >= 2 && b <= 4) return few;
+
+  return many;
+}
+
+function showToast(text){
+
+  clearTimeout(toastTimer);
+
+  const element = $("#toast");
+
+  element.textContent = text;
+  element.classList.add("show");
+
+  toastTimer = setTimeout(()=>{
+    element.classList.remove("show");
+  },3200);
+}
+
+function status(text,type=""){
+
+  const element = $("#status");
+
+  element.textContent = text;
+  element.className = "status" + (type ? " " + type : "");
+}
+
+function pause(){
+  return new Promise(resolve=>setTimeout(resolve,0));
+}
+
+function getPageCount(){
+
+  return items.reduce((sum,item)=>{
+    return sum + item.pages;
+  },0);
+}
+
+function getTotalSize(){
+
+  return items.reduce((sum,item)=>{
+    return sum + item.file.size;
+  },0);
+}
+
+function currentQuality(){
+
+  return $('input[name="quality"]:checked').value;
+}
+
+function invalidateResult(){
+
+  if(resultUrl){
+    URL.revokeObjectURL(resultUrl);
+    resultUrl = null;
+  }
+
+  $("#result").hidden = true;
+
+  $("#download").removeAttribute("href");
+  $("#openPdf").removeAttribute("href");
+}
+
+function setBusy(value){
+
+  busy = value;
+
+  $("#workspace").inert = value;
+
+  $$("#workspace button, #workspace input, #workspace select")
+    .forEach(element=>{
+
+      if(value){
+
+        element.dataset.previousDisabled =
+          element.disabled ? "1" : "0";
+
+        element.disabled = true;
+
+      }else{
+
+        element.disabled =
+          element.dataset.previousDisabled === "1";
+
+        delete element.dataset.previousDisabled;
+      }
+
+    });
+
+  $("#create").disabled = busy || !items.length;
+
+  $("#createLabel").textContent =
+    value ? "Обработка…" : "Создать PDF";
+}
+
+function progress(percent,text){
+
+  percent = Math.max(0,Math.min(100,Math.round(percent)));
+
+  $("#progressWrap").hidden = false;
+
+  $("#progressBar").style.width = percent + "%";
+
+  $("#progressPercent").textContent = percent + "%";
+
+  $("#progressText").textContent = text;
+
+  $("#progressTrack").setAttribute(
+    "aria-valuenow",
+    String(percent)
+  );
+}
+
+function hideProgress(){
+
+  $("#progressWrap").hidden = true;
+  $("#progressBar").style.width = "0%";
+}
+
+function updateCompressionInfo(){
+
+  const quality = currentQuality();
+
+  $$(".compression-card").forEach(card=>{
+
+    card.classList.toggle(
+      "selected",
+      card.querySelector("input").checked
+    );
+
+  });
+
+  const descriptions = {
+
+    original:
+      "Страницы PDF копируются без преобразования в картинки. " +
+      "Подходящие JPEG-фотографии вставляются без повторного сжатия. " +
+      "Другие изображения могут быть перекодированы.",
+
+    high:
+      "Фотографии уменьшаются до 2800 пикселей по длинной стороне. " +
+      "Страницы PDF копируются без растеризации — текст остаётся доступным для поиска.",
+
+    medium:
+      "Фотографии уменьшаются до 1900 пикселей. " +
+      "Страницы PDF преобразуются в изображения примерно 150 DPI. " +
+      "Выделение текста, ссылки и интерактивные элементы могут быть потеряны.",
+
+    strong:
+      "Фотографии уменьшаются до 1350 пикселей. " +
+      "PDF преобразуется в изображения примерно 100 DPI. " +
+      "Размер сканов обычно уменьшается, но мелкий текст может стать менее чётким."
+  };
+
+  $("#compressionText").textContent = descriptions[quality];
+
+  $("#compressionInfo").classList.toggle(
+    "warning",
+    quality === "medium" || quality === "strong"
+  );
+}
+
+updateCompressionInfo();
+
+function createCanvas(width,height){
+
+  const canvas = document.createElement("canvas");
+
+  canvas.width = Math.max(1,Math.round(width));
+  canvas.height = Math.max(1,Math.round(height));
+
+  return canvas;
+}
+
+function releaseCanvas(canvas){
+
+  canvas.width = 1;
+  canvas.height = 1;
+}
+
+function canvasToBlob(canvas,quality){
+
+  return new Promise((resolve,reject)=>{
+
+    canvas.toBlob(blob=>{
+
+      if(blob){
+        resolve(blob);
+      }else{
+        reject(new Error("Не удалось обработать изображение."));
+      }
+
+    },"image/jpeg",quality);
+
+  });
+}
+
+async function canvasToBytes(canvas,quality){
+
+  const blob = await canvasToBlob(canvas,quality);
+
+  return new Uint8Array(await blob.arrayBuffer());
+}
+
+async function loadImage(file){
+
+  const url = URL.createObjectURL(file);
+
+  const image = new Image();
+
+  try{
+
+    await new Promise((resolve,reject)=>{
+
+      image.onload = resolve;
+
+      image.onerror = ()=>{
+        reject(new Error(
+          "Формат изображения не поддерживается браузером."
+        ));
+      };
+
+      image.src = url;
+
+    });
+
+    if(!image.naturalWidth || !image.naturalHeight){
+      throw new Error("Изображение повреждено.");
+    }
+
+    return image;
+
+  }finally{
+
+    URL.revokeObjectURL(url);
+  }
+}
+
+function drawImageCanvas(
+  image,
+  rotation,
+  maxSide,
+  maxPixels=16000000
+){
+
+  const sw = image.naturalWidth;
+  const sh = image.naturalHeight;
+
+  const sideways = rotation === 90 || rotation === 270;
+
+  const scale = Math.min(
+    1,
+    maxSide / Math.max(sw,sh),
+    Math.sqrt(maxPixels / (sw * sh)),
+    8192 / Math.max(sw,sh)
+  );
+
+  const width = Math.max(1,Math.round(sw * scale));
+  const height = Math.max(1,Math.round(sh * scale));
+
+  const canvas = createCanvas(
+    sideways ? height : width,
+    sideways ? width : height
+  );
+
+  const ctx = canvas.getContext("2d");
+
+  if(!ctx){
+    throw new Error("Недостаточно памяти для обработки фото.");
+  }
+
+  ctx.fillStyle = "#ffffff";
+
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
+
+  ctx.translate(canvas.width/2,canvas.height/2);
+
+  ctx.rotate(rotation * Math.PI / 180);
+
+  ctx.drawImage(
+    image,
+    -width/2,
+    -height/2,
+    width,
+    height
+  );
+
+  return canvas;
+}
+
+async function createPhotoItem(file){
+
+  const image = await loadImage(file);
+
+  const width = image.naturalWidth;
+  const height = image.naturalHeight;
+
+  const canvas = drawImageCanvas(image,0,450,350000);
+
+  try{
+
+    const thumbnail = await canvasToBlob(canvas,0.82);
+
+    return {
+      id:nextId++,
+      type:"image",
+      file,
+      width,
+      height,
+      rotation:0,
+      pages:1,
+      preview:URL.createObjectURL(thumbnail)
+    };
+
+  }finally{
+
+    releaseCanvas(canvas);
+    image.src = "";
+  }
+}
+
+async function openPdfDocument(file){
+
+  if(!window.pdfjsLib){
+    throw new Error("Библиотека чтения PDF не загружена.");
+  }
+
+  const bytes = new Uint8Array(await file.arrayBuffer());
+
+  const task = pdfjsLib.getDocument({
+
+    data:bytes,
+    isEvalSupported:false,
+    enableXfa:false,
+    stopAtErrors:true,
+
+    cMapUrl:
+      "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/cmaps/",
+
+    cMapPacked:true,
+
+    standardFontDataUrl:
+      "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/standard_fonts/"
+  });
+
+  try{
+
+    return await task.promise;
+
+  }catch(error){
+
+    await task.destroy().catch(()=>{});
+
+    if(error.name === "PasswordException"){
+      throw new Error("PDF защищён паролем.");
+    }
+
+    throw new Error(
+      "Не удалось прочитать PDF. Возможно, файл повреждён."
+    );
+  }
+}
+
+async function renderPdfPage(page,scale,maxPixels=12000000){
+
+  const base = page.getViewport({scale:1});
+
+  const safeScale = Math.min(
+    scale,
+    Math.sqrt(maxPixels / (base.width * base.height)),
+    8192 / Math.max(base.width,base.height)
+  );
+
+  const viewport = page.getViewport({scale:safeScale});
+
+  const canvas = createCanvas(viewport.width,viewport.height);
+
+  const ctx = canvas.getContext("2d");
+
+  if(!ctx){
+    releaseCanvas(canvas);
+    throw new Error("Недостаточно памяти для страницы PDF.");
+  }
+
+  try{
+
+    await page.render({
+      canvasContext:ctx,
+      viewport,
+      background:"#ffffff"
+    }).promise;
+
+    return canvas;
+
+  }catch(error){
+
+    releaseCanvas(canvas);
+    throw error;
+  }
+}
+
+async function createPdfItem(file){
+
+  const pdf = await openPdfDocument(file);
+
+  let canvas = null;
+
+  try{
+
+    if(pdf.numPages < 1){
+      throw new Error("В PDF нет страниц.");
+    }
+
+    const page = await pdf.getPage(1);
+
+    const viewport = page.getViewport({scale:1});
+
+    const scale = 420 / Math.max(
+      viewport.width,
+      viewport.height
+    );
+
+    canvas = await renderPdfPage(page,scale,300000);
+
+    const thumbnail = await canvasToBlob(canvas,0.83);
+
+    page.cleanup();
+
+    return {
+      id:nextId++,
+      type:"pdf",
+      file,
+      pages:pdf.numPages,
+      rotation:0,
+      preview:URL.createObjectURL(thumbnail)
+    };
+
+  }finally{
+
+    if(canvas){
+      releaseCanvas(canvas);
+    }
+
+    await pdf.destroy().catch(()=>{});
+  }
+}
+
+/*
+  ВАЖНО:
+  Файлы обрабатываются строго последовательно.
+
+  Следующий файл не добавляется в список,
+  пока предыдущий не будет обработан.
+
+  Поэтому скорость загрузки разных фотографий
+  не меняет их порядок.
+*/
+
+async function addFiles(fileList){
+
+  if(busy) return;
+
+  const files = Array.from(fileList);
+
+  if(!files.length) return;
+
+  setBusy(true);
+  invalidateResult();
+
+  let added = 0;
+
+  const errors = [];
+
+  try{
+
+    for(let i=0;i<files.length;i++){
+
+      const file = files[i];
+
+      progress(
+        (i / files.length) * 100,
+        `Добавление ${i+1} из ${files.length}`
+      );
+
+      status(`Обрабатываю: ${file.name}`);
+
+      await pause();
+
+      try{
+
+        let item;
+
+        const isPdf =
+          file.type === "application/pdf" ||
+          /\.pdf$/i.test(file.name);
+
+        const isImage =
+          file.type.startsWith("image/") ||
+          /\.(jpe?g|png|webp|heic|heif|bmp|gif|avif)$/i.test(file.name);
+
+        if(isPdf){
+
+          item = await createPdfItem(file);
+
+        }else if(isImage){
+
+          item = await createPhotoItem(file);
+
+        }else{
+
+          throw new Error("Неподдерживаемый формат.");
+        }
+
+        // Добавление строго в текущей последовательности.
+        items.push(item);
+
+        added++;
+
+        updateStats();
+
+      }catch(error){
+
+        console.error(error);
+
+        errors.push(
+          `${file.name}: ${error.message}`
+        );
+      }
+
+      progress(
+        ((i+1) / files.length) * 100,
+        `Добавлено ${i+1} из ${files.length}`
+      );
+    }
+
+  }finally{
+
+    setBusy(false);
+
+    render();
+
+    hideProgress();
+
+    if(errors.length){
+
+      status(
+        `Добавлено: ${added}. Не удалось добавить: ${errors.length}. ` +
+        errors.slice(0,3).join(" · "),
+        "error"
+      );
+
+      showToast(`Не удалось добавить файлов: ${errors.length}`);
+
+    }else{
+
+      status(
+        "Файлы добавлены. Порядок сохранён.",
+        "success"
+      );
+
+      showToast(`Добавлено файлов: ${added}`);
+    }
+  }
+}
+
+function updateStats(){
+
+  const photoCount = items.filter(
+    item=>item.type === "image"
+  ).length;
+
+  const count = items.length;
+
+  $("#fileCount").textContent =
+    count + " " + plural(count,"файл","файла","файлов");
+
+  $("#photoCount").textContent = photoCount;
+
+  $("#pageCount").textContent = getPageCount();
+
+  $("#totalSize").textContent = formatSize(getTotalSize());
+
+  $("#empty").hidden = items.length > 0;
+
+  $("#create").disabled = busy || !items.length;
+
+  $("#clear").disabled = busy || !items.length;
+}
+
+function makeIconButton(icon,title,callback,disabled=false,extra=""){
+
+  const button = document.createElement("button");
+
+  button.className = "icon-button " + extra;
+
+  button.type = "button";
+
+  button.title = title;
+
+  button.setAttribute("aria-label",title);
+
+  button.disabled = disabled;
+
+  const i = document.createElement("i");
+
+  i.dataset.lucide = icon;
+
+  button.appendChild(i);
+
+  button.addEventListener("click",callback);
+
+  return button;
+}
+
+function render(){
+
+  const grid = $("#grid");
+
+  grid.replaceChildren();
+
+  updateStats();
+
+  let startPage = 1;
+
+  items.forEach((item,index)=>{
+
+    const card = document.createElement("article");
+
+    card.className = "card";
+
+    card.dataset.id = item.id;
+
+    const preview = document.createElement("div");
+
+    preview.className = "preview";
+
+    preview.draggable = true;
+
+    const image = document.createElement("img");
+
+    image.src = item.preview;
+
+    image.alt = item.file.name;
+
+    image.draggable = false;
+
+    image.loading = "lazy";
+
+    if(item.type === "pdf"){
+      image.classList.add("pdf-cover");
+    }
+
+    const rotation = item.rotation;
+
+    image.style.setProperty(
+      "--rotation",
+      rotation + "deg"
+    );
+
+    if(rotation === 90 || rotation === 270){
+
+      image.classList.add("sideways");
+
+    }else{
+
+      image.style.transform = `rotate(${rotation}deg)`;
+    }
+
+    const pageIndex = document.createElement("span");
+
+    pageIndex.className = "page-index";
+
+    const endPage = startPage + item.pages - 1;
+
+    pageIndex.textContent =
+      item.pages === 1
+        ? "Стр. " + startPage
+        : `${startPage}–${endPage}`;
+
+    startPage = endPage + 1;
+
+    const type = document.createElement("span");
+
+    type.className =
+      "file-type" + (item.type === "pdf" ? " pdf" : "");
+
+    type.textContent =
+      item.type === "pdf" ? "PDF" : "ФОТО";
+
+    preview.append(image,pageIndex,type);
+
+    if(item.type === "pdf"){
+
+      const count = document.createElement("span");
+
+      count.className = "pdf-pages";
+
+      count.textContent =
+        item.pages + " " +
+        plural(item.pages,"страница","страницы","страниц");
+
+      preview.append(count);
+    }
+
+    const info = document.createElement("div");
+
+    info.className = "card-info";
+
+    const name = document.createElement("div");
+
+    name.className = "file-name";
+
+    name.textContent = item.file.name;
+
+    name.title = item.file.name;
+
+    const size = document.createElement("div");
+
+    size.className = "file-size";
+
+    if(item.type === "image"){
+
+      const sideways =
+        item.rotation === 90 || item.rotation === 270;
+
+      const w = sideways ? item.height : item.width;
+      const h = sideways ? item.width : item.height;
+
+      size.textContent =
+        `${w} × ${h} · ${formatSize(item.file.size)}`;
+
+    }else{
+
+      size.textContent =
+        `PDF · ${formatSize(item.file.size)}`;
+    }
+
+    info.append(name,size);
+
+    const buttons = document.createElement("div");
+
+    buttons.className = "card-buttons";
+
+    buttons.append(
+
+      makeIconButton(
+        "chevron-left",
+        "Переместить назад",
+        ()=>moveItem(index,-1),
+        index === 0
+      ),
+
+      makeIconButton(
+        "chevron-right",
+        "Переместить вперёд",
+        ()=>moveItem(index,1),
+        index === items.length - 1
+      ),
+
+      makeIconButton(
+        "rotate-cw",
+        "Повернуть на 90 градусов",
+        ()=>rotateItem(item.id)
+      ),
+
+      makeIconButton(
+        "trash-2",
+        "Удалить",
+        ()=>removeItem(item.id),
+        false,
+        "delete"
+      )
+    );
+
+    card.append(preview,info,buttons);
+
+    preview.addEventListener("dragstart",event=>{
+
+      if(busy){
+        event.preventDefault();
+        return;
+      }
+
+      draggedId = item.id;
+
+      event.dataTransfer.setData(
+        "text/plain",
+        String(item.id)
+      );
+
+      event.dataTransfer.effectAllowed = "move";
+
+      card.classList.add("dragging");
+    });
+
+    preview.addEventListener("dragend",()=>{
+
+      draggedId = null;
+
+      $$(".card").forEach(element=>{
+
+        element.classList.remove(
+          "dragging",
+          "drag-target"
+        );
+      });
+    });
+
+    card.addEventListener("dragover",event=>{
+
+      if(busy || draggedId === null) return;
+
+      event.preventDefault();
+
+      card.classList.add("drag-target");
+    });
+
+    card.addEventListener("dragleave",()=>{
+
+      card.classList.remove("drag-target");
+    });
+
+    card.addEventListener("drop",event=>{
+
+      if(busy || draggedId === null) return;
+
+      event.preventDefault();
+
+      const from = items.findIndex(
+        element=>element.id === draggedId
+      );
+
+      const to = items.findIndex(
+        element=>element.id === item.id
+      );
+
+      if(from >= 0 && to >= 0 && from !== to){
+
+        const [moved] = items.splice(from,1);
+
+        items.splice(to,0,moved);
+
+        invalidateResult();
+
+        status("Порядок файлов изменён.");
+
+        render();
+      }
+
+      draggedId = null;
+    });
+
+    grid.appendChild(card);
+
+  });
+
+  icons();
+}
+
+function moveItem(index,direction){
+
+  if(busy) return;
+
+  const target = index + direction;
+
+  if(target < 0 || target >= items.length) return;
+
+  [items[index],items[target]] =
+    [items[target],items[index]];
+
+  invalidateResult();
+
+  render();
+
+  status("Порядок файлов изменён.");
+}
+
+function rotateItem(id){
+
+  if(busy) return;
+
+  const item = items.find(element=>element.id === id);
+
+  if(!item) return;
+
+  item.rotation = (item.rotation + 90) % 360;
+
+  invalidateResult();
+
+  render();
+
+  status("Файл повёрнут.");
+}
+
+function removeItem(id){
+
+  if(busy) return;
+
+  const index = items.findIndex(
+    item=>item.id === id
+  );
+
+  if(index < 0) return;
+
+  URL.revokeObjectURL(items[index].preview);
+
+  items.splice(index,1);
+
+  invalidateResult();
+
+  render();
+
+  status(
+    items.length
+      ? "Файл удалён."
+      : "Добавь файлы, чтобы начать."
+  );
+}
+
+$("#choosePhoto").onclick = ()=>{
+
+  if(!busy) $("#photoInput").click();
+};
+
+$("#choosePdf").onclick = ()=>{
+
+  if(!busy) $("#pdfInput").click();
+};
+
+$("#addMore").onclick = ()=>{
+
+  if(!busy) $("#mixedInput").click();
+};
+
+["#photoInput","#pdfInput","#mixedInput"].forEach(selector=>{
+
+  $(selector).addEventListener("change",event=>{
+
+    const files = Array.from(event.target.files);
+
+    event.target.value = "";
+
+    addFiles(files);
+  });
+});
+
+$("#clear").onclick = ()=>{
+
+  if(busy || !items.length) return;
+
+  if(!confirm("Удалить все добавленные файлы из списка?")){
+    return;
+  }
+
+  items.forEach(item=>{
+
+    URL.revokeObjectURL(item.preview);
+  });
+
+  items.length = 0;
+
+  invalidateResult();
+
+  render();
+
+  status("Список очищен.");
+
+  showToast("Все файлы удалены");
+};
+
+const drop = $("#drop");
+
+["dragenter","dragover"].forEach(name=>{
+
+  drop.addEventListener(name,event=>{
+
+    event.preventDefault();
+
+    if(!busy && draggedId === null){
+      drop.classList.add("drag");
+    }
+  });
+});
+
+["drop","dragleave"].forEach(name=>{
+
+  drop.addEventListener(name,event=>{
+
+    event.preventDefault();
+
+    drop.classList.remove("drag");
+  });
+});
+
+drop.addEventListener("drop",event=>{
+
+  if(!busy && draggedId === null){
+    addFiles(event.dataTransfer.files);
+  }
+});
+
+window.addEventListener("dragover",event=>{
+
+  if(event.dataTransfer?.types.includes("Files")){
+    event.preventDefault();
+  }
+});
+
+window.addEventListener("drop",event=>{
+
+  if(event.dataTransfer?.types.includes("Files")){
+    event.preventDefault();
+  }
+});
+
+$$('input[name="quality"]').forEach(input=>{
+
+  input.addEventListener("change",()=>{
+
+    updateCompressionInfo();
+
+    invalidateResult();
+
+    status("Настройки сжатия изменены.");
+  });
+});
+
+["#paper","#orientation","#margin","#filename"]
+  .forEach(selector=>{
+
+    $(selector).addEventListener("input",()=>{
+
+      invalidateResult();
+
+      if(items.length){
+        status("Настройки изменены. Создай документ заново.");
+      }
+    });
+  });
+
+function getSettings(){
+
+  const quality = currentQuality();
+
+  return {
+
+    quality,
+
+    profile:qualityProfiles[quality],
+
+    paper:$("#paper").value,
+
+    orientation:$("#orientation").value,
+
+    margin:Number($("#margin").value) * 72 / 25.4
+  };
+}
+
+function getPageDimensions(width,height,settings){
+
+  const formats = {
+    a4:[595.28,841.89],
+    a5:[419.53,595.28],
+    letter:[612,792]
+  };
+
+  let pageWidth;
+  let pageHeight;
+
+  if(settings.paper === "image"){
+
+    const factor = Math.min(
+      72/96,
+      14000 / Math.max(width,height)
+    );
+
+    pageWidth = width * factor + settings.margin * 2;
+
+    pageHeight = height * factor + settings.margin * 2;
+
+  }else{
+
+    [pageWidth,pageHeight] = formats[settings.paper];
+  }
+
+  let landscape;
+
+  if(settings.orientation === "auto"){
+
+    landscape = width > height;
+
+  }else{
+
+    landscape = settings.orientation === "landscape";
+  }
+
+  if(
+    (landscape && pageWidth < pageHeight) ||
+    (!landscape && pageWidth > pageHeight)
+  ){
+
+    [pageWidth,pageHeight] = [pageHeight,pageWidth];
+  }
+
+  return [pageWidth,pageHeight];
+}
+
+/*
+  Проверяем JPEG на наличие EXIF.
+
+  JPEG без EXIF можно вставить напрямую
+  в режиме «Оригинал».
+
+  JPEG с EXIF обрабатываем через браузер,
+  чтобы не потерять ориентацию снимка.
+*/
+
+async function isSimpleJpeg(file){
+
+  if(
+    file.type !== "image/jpeg" &&
+    !/\.jpe?g$/i.test(file.name)
+  ){
+    return false;
+  }
+
+  const bytes = new Uint8Array(
+    await file.slice(0,131072).arrayBuffer()
+  );
+
+  if(bytes[0] !== 0xff || bytes[1] !== 0xd8){
+    return false;
+  }
+
+  let i = 2;
+
+  while(i + 4 < bytes.length){
+
+    if(bytes[i] !== 0xff) return false;
+
+    const marker = bytes[i+1];
+
+    if(marker === 0xe1) return false;
+
+    if(marker === 0xda || marker === 0xd9){
+      return true;
+    }
+
+    const length = bytes[i+2] * 256 + bytes[i+3];
+
+    if(length < 2) return false;
+
+    i += 2 + length;
+  }
+
+  return false;
+}
+
+async function addPhotoPage(output,item,settings){
+
+  const profile = settings.profile;
+
+  const rotated =
+    item.rotation === 90 || item.rotation === 270;
+
+  const sourceWidth =
+    rotated ? item.height : item.width;
+
+  const sourceHeight =
+    rotated ? item.width : item.height;
+
+  let embedded;
+
+  const directJpeg =
+    settings.quality === "original" &&
+    item.rotation === 0 &&
+    await isSimpleJpeg(item.file);
+
+  if(directJpeg){
+
+    const bytes = await item.file.arrayBuffer();
+
+    embedded = await output.embedJpg(bytes);
+
+  }else{
+
+    const image = await loadImage(item.file);
+
+    const canvas = drawImageCanvas(
+      image,
+      item.rotation,
+      profile.maxSide
+    );
+
+    try{
+
+      const bytes = await canvasToBytes(
+        canvas,
+        profile.jpeg
+      );
+
+      embedded = await output.embedJpg(bytes);
+
+    }finally{
+
+      releaseCanvas(canvas);
+
+      image.src = "";
+    }
+  }
+
+  const [pw,ph] = getPageDimensions(
+    sourceWidth,
+    sourceHeight,
+    settings
+  );
+
+  const page = output.addPage([pw,ph]);
+
+  const availableWidth = Math.max(
+    1,
+    pw - settings.margin * 2
+  );
+
+  const availableHeight = Math.max(
+    1,
+    ph - settings.margin * 2
+  );
+
+  const scale = Math.min(
+    availableWidth / sourceWidth,
+    availableHeight / sourceHeight
+  );
+
+  const width = sourceWidth * scale;
+  const height = sourceHeight * scale;
+
+  page.drawImage(embedded,{
+
+    x:(pw-width)/2,
+
+    y:(ph-height)/2,
+
+    width,
+
+    height
+  });
+}
+
+async function copyOriginalPdf(output,item,onPage){
+
+  const {PDFDocument,degrees} = PDFLib;
+
+  const source = await PDFDocument.load(
+    await item.file.arrayBuffer()
+  );
+
+  const copied = await output.copyPages(
+    source,
+    source.getPageIndices()
+  );
+
+  for(const page of copied){
+
+    if(item.rotation){
+
+      const angle =
+        (page.getRotation().angle + item.rotation) % 360;
+
+      page.setRotation(degrees(angle));
+    }
+
+    output.addPage(page);
+
+    await onPage();
+  }
+}
+
+async function compressPdf(output,item,settings,onPage){
+
+  const pdf = await openPdfDocument(item.file);
+
+  try{
+
+    for(let n=1;n<=pdf.numPages;n++){
+
+      const page = await pdf.getPage(n);
+
+      let canvas = null;
+
+      try{
+
+        const viewport = page.getViewport({scale:1});
+
+        const width = viewport.width;
+        const height = viewport.height;
+
+        const scale = settings.profile.dpi / 72;
+
+        canvas = await renderPdfPage(page,scale);
+
+        const bytes = await canvasToBytes(
+          canvas,
+          settings.profile.jpeg
+        );
+
+        const embedded = await output.embedJpg(bytes);
+
+        const newPage = output.addPage([width,height]);
+
+        newPage.drawImage(embedded,{
+
+          x:0,
+          y:0,
+          width,
+          height
+        });
+
+        if(item.rotation){
+
+          newPage.setRotation(
+            PDFLib.degrees(item.rotation)
+          );
+        }
+
+      }finally{
+
+        if(canvas){
+          releaseCanvas(canvas);
+        }
+
+        page.cleanup();
+      }
+
+      await onPage();
+    }
+
+  }finally{
+
+    await pdf.destroy().catch(()=>{});
+  }
+}
+
+function getFilename(){
+
+  let name = $("#filename").value.trim();
+
+  name = name
+    .replace(/\.pdf$/i,"")
+    .replace(/[\\/:*?"<>|\u0000-\u001F]/g,"")
+    .replace(/[. ]+$/g,"")
+    .trim();
+
+  return (name || "Мой документ") + ".pdf";
+}
+
+function showResult(blob,filename,before){
+
+  invalidateResult();
+
+  resultUrl = URL.createObjectURL(blob);
+
+  const after = blob.size;
+
+  const percent = before
+    ? ((before - after) / before) * 100
+    : 0;
+
+  $("#resultName").textContent =
+    `${filename} · ${getPageCount()} ` +
+    plural(getPageCount(),"страница","страницы","страниц");
+
+  $("#beforeSize").textContent = formatSize(before);
+
+  $("#afterSize").textContent = formatSize(after);
+
+  if(percent >= 0){
+
+    $("#savingLabel").textContent = "Экономия";
+
+    $("#savedSize").textContent =
+      percent.toFixed(1) + "%";
+
+  }else{
+
+    $("#savingLabel").textContent = "Увеличение";
+
+    $("#savedSize").textContent =
+      "+" + Math.abs(percent).toFixed(1) + "%";
+  }
+
+  $("#download").href = resultUrl;
+
+  $("#download").download = filename;
+
+  $("#openPdf").href = resultUrl;
+
+  $("#result").hidden = false;
+
+  if(percent < 0){
+
+    status(
+      "Документ готов. Исходные файлы уже хорошо сжаты, " +
+      "поэтому итоговый PDF получился больше.",
+      "success"
+    );
+
+  }else{
+
+    status(
+      "PDF успешно создан. Теперь его можно скачать или открыть.",
+      "success"
+    );
+  }
+
+  $("#result").scrollIntoView({
+
+    behavior:"smooth",
+    block:"nearest"
+  });
+}
+
+$("#create").addEventListener("click",async()=>{
+
+  if(busy || !items.length) return;
+
+  if(!window.PDFLib){
+
+    status(
+      "Не удалось загрузить библиотеку PDF. " +
+      "Проверь подключение к интернету и обнови страницу.",
+      "error"
+    );
+
+    return;
+  }
+
+  const settings = getSettings();
+
+  if(
+    settings.profile.rasterPdf &&
+    items.some(item=>item.type === "pdf") &&
+    !window.pdfjsLib
+  ){
+
+    status(
+      "Не удалось загрузить библиотеку сжатия PDF.",
+      "error"
+    );
+
+    return;
+  }
+
+  const filename = getFilename();
+
+  const totalPages = getPageCount();
+
+  const beforeSize = getTotalSize();
+
+  let completed = 0;
+
+  let currentFile = "";
+
+  invalidateResult();
+
+  setBusy(true);
+
+  progress(0,"Подготовка документа…");
+
+  status("Не закрывай страницу во время обработки.");
+
+  try{
+
+    const output = await PDFLib.PDFDocument.create();
+
+    output.setTitle(filename.replace(/\.pdf$/i,""));
+
+    output.setCreator("PDF Studio");
+
+    output.setProducer("PDF Studio");
+
+    async function pageCompleted(){
+
+      completed++;
+
+      progress(
+        3 + (completed / totalPages) * 90,
+        `Страница ${completed} из ${totalPages}`
+      );
+
+      await pause();
+    }
+
+    /*
+      Порядок формирования PDF также строго
+      соответствует порядку карточек на экране.
+    */
+
+    for(let i=0;i<items.length;i++){
+
+      const item = items[i];
+
+      currentFile = item.file.name;
+
+      status(
+        `Файл ${i+1} из ${items.length}: ${currentFile}`
+      );
+
+      await pause();
+
+      if(item.type === "image"){
+
+        await addPhotoPage(output,item,settings);
+
+        await pageCompleted();
+
+      }else{
+
+        if(settings.profile.rasterPdf){
+
+          await compressPdf(
+            output,
+            item,
+            settings,
+            pageCompleted
+          );
+
+        }else{
+
+          await copyOriginalPdf(
+            output,
+            item,
+            pageCompleted
+          );
+        }
+      }
+    }
+
+    currentFile = "";
+
+    progress(95,"Сохранение документа…");
+
+    status("Почти готово…");
+
+    await pause();
+
+    const bytes = await output.save({
+
+      useObjectStreams:true,
+
+      addDefaultPage:false,
+
+      objectsPerTick:30
+    });
+
+    const blob = new Blob(
+      [bytes],
+      {type:"application/pdf"}
+    );
+
+    progress(100,"Готово!");
+
+    showResult(blob,filename,beforeSize);
+
+    showToast("PDF успешно создан");
+
+  }catch(error){
+
+    console.error(error);
+
+    let message =
+      "Не удалось создать PDF. " +
+      "Попробуй уменьшить качество или количество файлов.";
+
+    if(
+      error.message &&
+      /encrypt|password/i.test(error.message)
+    ){
+
+      message =
+        "Один из PDF защищён паролем. " +
+        "Добавь документ без защиты.";
+
+    }else if(
+      error.message &&
+      /memory|allocation|canvas/i.test(error.message)
+    ){
+
+      message =
+        "Недостаточно памяти устройства. " +
+        "Выбери режим «Баланс» или добавь меньше файлов.";
+
+    }else if(
+      error.message &&
+      /[а-яё]/i.test(error.message)
+    ){
+
+      message = error.message;
+    }
+
+    if(currentFile){
+      message = currentFile + ": " + message;
+    }
+
+    hideProgress();
+
+    status(message,"error");
+
+    showToast("Ошибка создания документа");
+
+  }finally{
+
+    setBusy(false);
+
+    updateStats();
+
+    if(resultUrl){
+
+      setTimeout(()=>{
+
+        if(!busy) hideProgress();
+
+      },1200);
+    }
+  }
+});
+
+render();
+
+</script>
+
+</body>
+</html>
